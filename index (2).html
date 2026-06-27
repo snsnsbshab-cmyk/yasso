@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hapi Agri-Biotech & Food Industries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Cairo',sans-serif;background:#0b1a0e;color:#e4e0d4;overflow-x:hidden;transition:background 0.3s}
+a{text-decoration:none;color:inherit}
+:root{
+  --gold:#C8A94A;--gold2:#E0C97A;--gold3:rgba(200,169,74,0.15);
+  --forest:#0b1a0e;--deep:#0f2012;--panel:#162819;--card:#1a3020;
+  --border:rgba(200,169,74,0.2);--soft:rgba(255,255,255,0.06);
+  --cream:#e4e0d4;--muted:#7a9882;--faint:#3a5a42;
+  --r:8px;--r2:16px;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--forest)}
+::-webkit-scrollbar-thumb{background:var(--faint);border-radius:3px}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;inset-inline:0;top:0;z-index:999;
+  height:66px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+  background:rgba(11,26,14,0.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.nav-logo-img{
+  width:42px;height:42px;border-radius:var(--r);
+  border:1px solid var(--border);object-fit:cover;
+}
+.nav-text strong{display:block;font-size:13px;font-weight:700;color:var(--cream);line-height:1.2}
+.nav-text span{font-size:10px;color:var(--muted);font-weight:400}
+.nav-menu{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-menu a{
+  font-size:12.5px;color:var(--muted);padding:6px 13px;border-radius:var(--r);
+  transition:color .2s,background .2s;display:block;
+}
+.nav-menu a:hover{color:var(--gold);background:var(--gold3)}
+.lang-switch{
+  font-size:11px;color:#0b1a0e;background:var(--gold);border:1px solid var(--gold);
+  padding:5px 14px;border-radius:99px;cursor:pointer;font-weight:700;
+  transition:all .2s;margin-inline-start:8px;
+}
+.lang-switch:hover{background:var(--gold2);border-color:var(--gold2)}
+.nav-cta{
+  background:var(--gold);color:#0b1a0e;border:none;
+  padding:9px 22px;border-radius:var(--r);font-size:13px;font-weight:700;
+  cursor:pointer;font-family:'Cairo',sans-serif;
+  transition:background .2s;margin-inline-start:10px;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--gold2)}
+
+/* ── HAMBURGER (موبايل) ── */
+/* FIX #4: إضافة قائمة موبايل بدل ما تختفي */
+.hamburger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  cursor:pointer;background:none;border:none;padding:6px;
+}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gold);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{
+  display:none;position:fixed;inset-inline:0;top:66px;z-index:998;
+  background:rgba(11,26,14,0.98);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);padding:1.2rem 1.5rem;
+  flex-direction:column;gap:4px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a,.mobile-menu button{
+  font-size:14px;color:var(--muted);padding:10px 14px;border-radius:var(--r);
+  transition:color .2s,background .2s;display:block;text-align:start;
+  background:none;border:none;font-family:'Cairo',sans-serif;cursor:pointer;width:100%;
+}
+.mobile-menu a:hover,.mobile-menu button:hover{color:var(--gold);background:var(--gold3)}
+.mobile-menu .m-cta{
+  background:var(--gold);color:#0b1a0e;font-weight:700;
+  padding:11px 14px;border-radius:var(--r);margin-top:8px;text-align:center;
+}
+.mobile-menu .m-cta:hover{background:var(--gold2)}
+.mobile-menu .m-lang{
+  color:var(--gold);font-weight:700;border:1px solid var(--border);
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:7rem 2rem 3rem;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 100% 70% at 50% -10%,rgba(200,169,74,0.07) 0%,transparent 65%),var(--forest);
+}
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(200,169,74,0.07) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border);background:rgba(200,169,74,0.06);
+  color:var(--gold);font-size:11.5px;font-weight:600;letter-spacing:.8px;
+  padding:6px 18px;border-radius:99px;margin-bottom:2rem;
+}
+.hero-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.hero h1{
+  font-family:'Cairo', sans-serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.3;
+  color:var(--cream);margin-bottom:.6rem;letter-spacing:-.5px;
+}
+body[dir="ltr"] .hero h1 { font-family:'Cormorant Garamond',serif; font-weight:700; line-height:1.1; }
+.hero h1 .g{color:var(--gold)}
+.hero-en{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);
+  font-weight:400;margin-bottom:1.6rem;letter-spacing:.5px;
+}
+.hero-desc{
+  max-width:620px;font-size:14.5px;line-height:1.85;
+  color:#6a9070;margin:0 auto 2.8rem;font-weight:400;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:4.5rem}
+.btn-g{
+  background:var(--gold);color:#0b1a0e;border:none;
+  padding:13px 34px;border-radius:var(--r);font-size:14px;font-weight:700;
+  cursor:pointer;font-family:'Cairo',sans-serif;transition:all .2s;
+}
+.btn-g:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-o{
+  background:transparent;color:var(--cream);
+  border:1px solid rgba(255,255,255,0.18);
+  padding:13px 34px;border-radius:var(--r);font-size:14px;
+  cursor:pointer;font-family:'Cairo',sans-serif;transition:all .2s;
+}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SECTOR STRIP */
+.sector-strip{
+  display:flex;width:100%;max-width:900px;
+  border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;
+}
+.ss-item{
+  flex:1;padding:1.1rem .8rem;text-align:center;
+  border-inline-end:1px solid var(--border);
+  background:rgba(22,40,25,.5);transition:background .25s;
+  cursor:pointer;
+}
+.ss-item:last-child{border-inline-end:none}
+.ss-item:hover{background:rgba(200,169,74,.07)}
+.ss-icon{font-size:1.4rem;display:block;margin-bottom:.35rem}
+.ss-en{font-size:9px;color:var(--muted);letter-spacing:.5px;display:block}
+.ss-ar{font-size:12px;color:var(--cream);font-weight:600;display:block;margin-top:2px}
+
+/* ── STATS ── */
+.stats{
+  background:var(--deep);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:2.2rem 2rem;
+}
+/* FIX #2: استبدلنا grid بـ flex مع gap لتوزيع متساوٍ بدون dividers ناقصة */
+.stats-row{
+  max-width:1000px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;gap:0;
+}
+.st{text-align:center;flex:1}
+.st-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1}
+.st-lbl-ar{font-size:11.5px;color:var(--muted);margin-top:4px}
+.st-lbl-en{font-size:10px;color:var(--faint);margin-top:2px;letter-spacing:.4px}
+.stats-divider{width:1px;min-height:50px;background:var(--border);flex-shrink:0}
+
+/* ── ABOUT ── */
+.about{padding:6rem 2rem;max-width:1050px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.9rem}
+.about-eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);display:block}
+.about h2{font-family:'Cairo', sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--cream);line-height:1.4;margin-bottom:.5rem}
+body[dir="ltr"] .about h2 { font-family:'Cormorant Garamond',serif; }
+.about-en-sub{font-size:13px;color:var(--muted);letter-spacing:.5px;margin-bottom:1.5rem;font-style:italic}
+.about p{font-size:14px;color:#6a9070;line-height:1.9;margin-bottom:1rem}
+.about-logo-wrapper { text-align:center; position:relative; }
+.about-logo-img { max-width:85%; height:auto; border-radius:var(--r2); border:1px solid var(--border); box-shadow:0 15px 35px rgba(0,0,0,0.5); }
+
+/* ── SECTORS ── */
+.sectors-wrap{background:var(--deep);padding:6rem 2rem}
+.sectors-inner{max-width:1050px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-head .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.75rem;justify-content:center}
+.sec-head .eyebrow::before,.sec-head .eyebrow::after{content:'';width:20px;height:1px;background:var(--gold);display:block}
+.sec-head h2{font-family:'Cairo', sans-serif;font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:700;color:var(--cream);line-height:1.3;margin-bottom:.4rem}
+body[dir="ltr"] .sec-head h2 { font-family:'Cormorant Garamond',serif; }
+.sec-head p{font-size:14px;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.7}
+
+.sectors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.sc{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:2.2rem 1.8rem;transition:all .28s;
+  display:flex;flex-direction:column;gap:.75rem;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.sc::after{
+  content:'';position:absolute;bottom:-30px;inset-inline-end:-30px;
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,169,74,.08),transparent 70%);
+  pointer-events:none;transition:opacity .3s;opacity:0;
+}
+.sc:hover{border-color:rgba(200,169,74,.5);transform:translateY(-4px);background:#1e3828}
+.sc:hover::after{opacity:1}
+.sc-icon{font-size:2.2rem;display:block;margin-bottom:0.2rem}
+.sc-en{font-size:10px;color:var(--faint);letter-spacing:1px;font-weight:600;text-transform:uppercase}
+.sc-ar{font-size:18px;font-weight:700;color:var(--cream);margin-top:2px}
+.sc-desc-box { background:rgba(0,0,0,0.15); border-radius:var(--r); padding:10px 12px; font-size:13px; color:var(--muted); line-height:1.6; margin-top:4px; }
+.sc-edge-box { border-inline-start:3px solid var(--gold); background:rgba(200,169,74,0.06); border-radius:0 var(--r) var(--r) 0; padding:10px 12px; margin-top:8px; flex:1; }
+body[dir="ltr"] .sc-edge-box { border-inline-start:none; border-inline-end:3px solid var(--gold); border-radius:var(--r) 0 0 var(--r); }
+.sc-edge-lbl { font-size:11px; color:var(--gold); font-weight:700; display:block; margin-bottom:2px; text-transform:uppercase; }
+.sc-edge-txt { font-size:13px; color:var(--cream); line-height:1.5; font-weight:500; }
+.sc-link{ display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--gold); font-weight:600; margin-top:1rem; transition:all .25s; }
+.sc:hover .sc-link{color:var(--gold2);text-decoration:underline}
+
+/* ── CONTACT ── */
+.contact-wrap{background:var(--deep);padding:6rem 2rem}
+.contact-inner{max-width:780px;margin:0 auto}
+.contact-inner .sec-head{margin-bottom:2.5rem}
+.form-box{ background:var(--panel); border:1px solid var(--border); border-radius:var(--r2); padding:2.8rem; }
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:1.1rem}
+.fg label{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+/* FIX #1: حذف .fg festive الخاطئة واستبدالها بـ fieldset */
+.fg input,.fg fieldset,.fg select,.fg textarea{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r);padding:11px 14px;font-size:13.5px;
+  color:var(--cream);font-family:'Cairo',sans-serif;width:100%;
+  outline:none;transition:border-color .2s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg select option{background:#162819;color:var(--cream)}
+.fg textarea{height:95px;resize:vertical}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fsub{
+  width:100%;background:var(--gold);color:#0b1a0e;border:none;
+  padding:14px;border-radius:var(--r);font-size:15px;font-weight:700;
+  cursor:pointer;font-family:'Cairo',sans-serif;
+  transition:background .2s;margin-top:.5rem;
+}
+.fsub:hover{background:var(--gold2)}
+.fsuccess{
+  display:none;margin-top:1rem;padding:13px;
+  background:rgba(29,158,100,.1);border:1px solid rgba(29,158,100,.25);
+  border-radius:var(--r);text-align:center;font-size:13.5px;color:#5de8a8;
+}
+
+/* ── FOOTER ── */
+.footer{background:#080e09;border-top:1px solid var(--border);padding:5rem 2rem 2rem}
+.footer-inner{max-width:1150px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:2rem;margin-bottom:4rem}
+.fb-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gold);font-weight:700;margin-bottom:.3rem}
+.fb-ar{font-size:12px;color:var(--muted);margin-bottom:.9rem}
+.fb-desc{font-size:12px;color:#4a6650;line-height:1.8}
+.fc h4{font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fc ul li{font-size:12.5px;color:#7a9882;transition:color .2s;cursor:pointer}
+.fc ul li:hover{color:var(--gold2);text-decoration:underline}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#3a5a42;flex-wrap:wrap;gap:.5rem}
+
+/* ── GLOBAL LIVE POPUP MODAL ── */
+.custom-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+  z-index:9999;display:none;align-items:center;justify-content:center;padding:2rem;
+}
+.modal-content{
+  background:var(--panel);border:1px solid var(--gold);border-radius:var(--r2);
+  padding:3rem 2rem;max-width:500px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+.modal-content h3{color:var(--gold);font-size:22px;margin-bottom:1rem}
+.modal-content p{color:var(--cream);font-size:14px;line-height:1.6;margin-bottom:2rem}
+.modal-loader{
+  display:inline-block;width:18px;height:18px;border:2px solid var(--border);
+  border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;
+  margin-inline-end:8px;vertical-align:middle;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){ .footer-top{grid-template-columns:1fr 1fr;gap:3rem} }
+@media(max-width:900px){
+  .nav{padding:0 1.2rem}
+  /* FIX #4: إخفاء nav-menu وإظهار الهامبرغر */
+  .nav-menu{display:none}
+  .hamburger{display:flex}
+  .about,.sectors-grid{grid-template-columns:1fr}
+  .fg-row{grid-template-columns:1fr}
+  /* FIX #2: stats على موبايل تصبح 3 أعمدة */
+  .stats-row{flex-wrap:wrap}
+  .st{flex:0 0 calc(33.33% - 1px);padding:.5rem 0}
+  .stats-divider{display:none}
+  .sector-strip{flex-wrap:wrap}
+  .ss-item{flex:0 0 33.33%}
+}
+@media(max-width:500px){
+  .footer-top{grid-template-columns:1fr}
+  .st{flex:0 0 50%}
+  .ss-item{flex:0 0 50%}
+  .sectors-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand" onclick="scrollSection('#hero')">
+    <!-- FIX #3: تغيير اسم الصورة بدون مسافات — غيّر اسم الملف على جهازك أيضاً -->
+    <img src="hapi-logo.jpeg" alt="Hapi Logo" class="nav-logo-img">
+    <div class="nav-text">
+      <strong id="nav-title-en">Hapi Agri-Biotech</strong>
+      <span id="nav-title-ar">حابي للتكنولوجيا الحيوية الزراعية</span>
+    </div>
+  </div>
+  <ul class="nav-menu">
+    <li><a href="#about" id="m1">عن الشركة</a></li>
+    <li><a href="#sectors" id="m2">ركائزنا الاستراتيجية</a></li>
+    <li><a href="#contact" id="m3">اتصل بنا</a></li>
+    <li><button class="lang-switch" id="langBtn" onclick="toggleLanguage()">EN</button></li>
+  </ul>
+  <!-- FIX #4: زر الهامبرغر للموبايل -->
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+  <button class="nav-cta" id="navCta" onclick="scrollSection('#contact')">اطلب استشارة</button>
+</nav>
+
+<!-- MOBILE MENU (FIX #4) -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" id="mm1" onclick="closeMobileMenu()">عن الشركة</a>
+  <a href="#sectors" id="mm2" onclick="closeMobileMenu()">ركائزنا الاستراتيجية</a>
+  <a href="#contact" id="mm3" onclick="closeMobileMenu()">اتصل بنا</a>
+  <button class="m-lang" onclick="toggleLanguage();closeMobileMenu()" id="mmLang">EN — تغيير اللغة</button>
+  <a href="#contact" class="m-cta" id="mmCta" onclick="closeMobileMenu()">اطلب استشارة</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-pill" id="h-pill"><span class="hero-pill-dot"></span>شريكك الموثوق نحو نمو مستدام ورخاء مستقبلك وعائلتك</div>
+  <h1 id="h-title">نزرع الاستدامة.. ونقود <br><span class="g">الاستثمار الزراعي والغذائي</span></h1>
+  <p class="hero-en">Hapi Agri-Biotech & Food Industries</p>
+  <p class="hero-desc" id="h-desc">مجموعة متكاملة تقود الابتكار عبر 6 ركائز أساسية تبدأ من التخطيط المالي وتوفير النفقات، مروراً بالإنتاج والابتكار، وحتى غزو الأسواق الدولية وتنمية رؤوس الأموال.</p>
+  <div class="hero-btns">
+    <button class="btn-g" id="h-btn1" onclick="scrollSection('#contact')">ابدأ استثمارك الآن</button>
+    <button class="btn-o" id="h-btn2" onclick="scrollSection('#sectors')">استكشف الركائز الستة</button>
+  </div>
+  
+  <!-- STRIP -->
+  <div class="sector-strip">
+    <div onclick="goToPage('agriculture.html')" class="ss-item"><span class="ss-icon">🌾</span><span class="ss-en">Agriculture</span><span class="ss-ar" id="st1">الزراعة الحيوية</span></div>
+    <div onclick="goToPage('food-industries.html')" class="ss-item"><span class="ss-icon">🏭</span><span class="ss-en">Food Industries</span><span class="ss-ar" id="st2">التصنيع الغذائي</span></div>
+    <div onclick="goToPage('aquaculture.html')" class="ss-item"><span class="ss-icon">🐟</span><span class="ss-en">Aquaculture</span><span class="ss-ar" id="st3">الاستزراع السمكي</span></div>
+    <div onclick="goToPage('global-trade.html')" class="ss-item"><span class="ss-icon">🌍</span><span class="ss-en">Global Trade</span><span class="ss-ar" id="st4">التجارة الدولية</span></div>
+    <div onclick="goToPage('cost-saving.html')" class="ss-item"><span class="ss-icon">☀️</span><span class="ss-en">Cost Saving</span><span class="ss-ar" id="st5">توفير النفقات</span></div>
+    <div onclick="goToPage('capital-management.html')" class="ss-item"><span class="ss-icon">💼</span><span class="ss-en">Capital & Strategy</span><span class="ss-ar" id="st6">رؤوس الأموال</span></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<!-- FIX #2: divider موجود بين كل عنصرين بالتساوي -->
+<div class="stats">
+  <div class="stats-row">
+    <div class="st">
+      <div class="st-num">06</div>
+      <div class="st-lbl-ar" id="stt1">قطاعات رئيسية ملخصة</div>
+      <div class="st-lbl-en">Core Pillars</div>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="st">
+      <div class="st-num">100%</div>
+      <div class="st-lbl-ar" id="stt2">حلول قائمة على الميزة التنافسية</div>
+      <div class="st-lbl-en">Competitive Edge</div>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="st">
+      <div class="st-num">90%</div>
+      <div class="st-lbl-ar" id="stt3">كفاءة توفير النفقات والمياه</div>
+      <div class="st-lbl-en">Resource Efficiency</div>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="st">
+      <div class="st-num">عالمي</div>
+      <div class="st-lbl-ar" id="stt4">وصول مباشر للتسويق الدولي</div>
+      <div class="st-lbl-en">Global Marketing</div>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="st">
+      <div class="st-num">🌿</div>
+      <div class="st-lbl-ar" id="stt5">أمان استثماري كامل وعلمي</div>
+      <div class="st-lbl-en">Safe Investment</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="about-eyebrow" id="ab1">من نحن · Our Mission</div>
+    <h2 id="ab2">تكامل يحمي الأصول ويضاعف الأرباح</h2>
+    <div class="about-en-sub">Hapi — Precision Innovation & Strategic Growth</div>
+    <p id="ab3">مستوحى من "حابي" رمز الخصوبة والنماء، نجمع في شركتنا بين العلم الحديث والخبرة الاستثمارية المتكاملة لمساعدة المستثمرين والمزارعين على إدارة أصولهم بذكاء، متفادين عشوائية الأسواق والتقلبات المناخية عبر خدمات تركز بالدرجة الأولى على حمايتك وتحقيق أعلى العوائد.</p>
+    <button class="btn-g" id="ab4" style="padding:10px 24px; font-size:13px;" onclick="scrollSection('#sectors')">استعرض ميزاتنا التنافسية</button>
+  </div>
+  <div class="about-logo-wrapper">
+    <!-- FIX #3: نفس تغيير اسم الصورة هنا -->
+    <img src="hapi-logo.jpeg" alt="Hapi Agri-Biotech Logo" class="about-logo-img">
+  </div>
+</section>
+
+<!-- SECTORS GRID -->
+<section class="sectors-wrap" id="sectors">
+  <div class="sectors-inner">
+    <div class="sec-head">
+      <div class="eyebrow" id="sh1">منظومة الأعمال الشاملة · What We Offer</div>
+      <h2 id="sh2">ركائز خدماتنا والميزات التنافسية</h2>
+      <p id="sh3">كل ما تحتاجه أعمالكم ملخصاً في 6 ركائز استراتيجية مصممة لضمان ريادتكم</p>
+    </div>
+    <div class="sectors-grid" id="gridContainer">
+      <!-- الكروت يتم ملؤها تفاعلياً بالجافاسكريبت -->
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-wrap" id="contact">
+  <div class="contact-inner">
+    <div class="sec-head">
+      <div class="eyebrow" id="ch1">تواصل مباشر مع مستشارينا · Connect With Us</div>
+      <h2 id="ch2">بادر بالتخطيط لمشروعك الاستثماري الآن</h2>
+      <p id="ch3">دعنا نساعدك في اختيار الركيزة الأنسب لحجم استثمارك وتوجيهك للمسار الصحيح</p>
+    </div>
+    <div class="form-box">
+      <div class="fg-row">
+        <div class="fg">
+          <label id="l1">الاسم الكامل *</label>
+          <input type="text" id="fn" placeholder="أدخل اسمك الكريم">
+        </div>
+        <div class="fg">
+          <label id="l2">رقم الهاتف والواتس آب *</label>
+          <input type="tel" id="fp" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+      <div class="fg-row">
+        <div class="fg">
+          <label id="l3">رأس المال التقريبي المخصص للاستثمار (اختياري)</label>
+          <select id="fcap">
+            <option value="" id="opt-c1">اختر النطاق المالي</option>
+            <option id="opt-c2">أقل من 500 ألف جنيه</option>
+            <option id="opt-c3">من 500 ألف إلى 2 مليون جنيه</option>
+            <option id="opt-c4">من 2 مليون إلى 5 مليون جنيه</option>
+            <option id="opt-c5">أكثر من 5 مليون جنيه / استثمار مؤسسي</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label id="l4">المساحة المتاحة للمشروع إن وجدت (اختياري)</label>
+          <input type="text" id="fspace" placeholder="مثال: 5 فدان، صوبة واحدة، أو لا يوجد">
+        </div>
+      </div>
+      <div class="fg">
+        <label id="l5">القطاع الرئيسي المستهدف لطلبك والاستفسار *</label>
+        <select id="fs">
+          <option value="" id="opts1">اختر الركيزة المستهدفة</option>
+          <option id="opts2">الزراعة الحيوية والتكيف المناخي</option>
+          <option id="opts3">الصناعات الغذائية والتصنيع</option>
+          <option id="opts4">التجارة الدولية والتسويق</option>
+          <option id="opts5">الاستزراع السمكي وطحالب الإسبيرولينا</option>
+          <option id="opts6">توفير النفقات والطاقة البديلة</option>
+          <option id="opts7">إدارة رؤوس الأموال ودراسات الجدوى</option>
+          <option value="other" id="opts8">💡 قطاع آخر / استشارة عامة ومخصصة</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label id="l6">رسالتك، استفسارك أو رؤيتك الخاصة</label>
+        <textarea id="fm" placeholder="اكتب هنا تفاصيل طلبك بدقة لمساعدتك فوراً..."></textarea>
+      </div>
+      <button class="fsub" id="fbtn" onclick="submitForm()">إرسال الطلب الاستثماري المباشر ←</button>
+      <div class="fsuccess" id="fok">✅ تم استلام طلبك الاستشاري بنجاح! سيقوم مهندسونا ومستشارونا بدراسة البيانات والتواصل معك.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="fb-name">Hapi Agri-Biotech & Food Industries</div>
+        <div class="fb-ar" id="f-subtext">حابي للتكنولوجيا الحيوية الزراعية والصناعات الغذائية</div>
+        <p class="fb-desc" id="f-desc">منظومة أعمال عالمية تركز على هندسة الاستثمار الزراعي والغذائي وحماية الأصول عبر تعظيم الميزات التنافسية لكل مشروع.</p>
+      </div>
+      <div class="fc">
+        <h4 id="ft1">الركائز والإنتاج</h4>
+        <ul>
+          <li onclick="goToPage('agriculture.html')">الزراعة الحيوية</li>
+          <li onclick="goToPage('food-industries.html')">الصناعات الغذائية</li>
+          <li onclick="goToPage('aquaculture.html')">الاستزراع السمكي</li>
+          <li onclick="goToPage('global-trade.html')">التسويق الدولي</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4 id="ft2">الحلول والضمانات</h4>
+        <ul>
+          <!-- FIX: إصلاح الخطأ الإملائي "الالضمانات" -->
+          <li onclick="goToPage('guarantees.html')">الضمانات الاستثمارية</li>
+          <li onclick="goToPage('cost-saving.html')">توفير النفقات</li>
+          <li onclick="goToPage('capital-management.html')">إدارة رؤوس الأموال</li>
+          <li onclick="goToPage('feasibility-studies.html')">دراسات الجدوى</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4 id="ft3">عن المؤسسة</h4>
+        <ul>
+          <li onclick="goToPage('about-company.html')">من نحن ورؤيتنا</li>
+          <li onclick="goToPage('news.html')">أحدث الأخبار</li>
+          <li onclick="goToPage('careers.html')">انضم لفريقنا</li>
+          <li onclick="goToPage('partners.html')">شركاء النجاح</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4 id="ft4">الدعم والقانونية</h4>
+        <ul>
+          <li onclick="goToPage('contact.html')">اتصل بنا اليوم</li>
+          <li onclick="goToPage('faq.html')">الأسئلة الشائعة</li>
+          <li onclick="goToPage('privacy.html')">سياسة الخصوصية</li>
+          <li onclick="goToPage('terms.html')">الشروط والأحكام</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="f-copy">© 2026 Hapi Agri-Biotech & Food Industries · جميع الحقوق وروابط كافة الصفحات الفرعية نشطة ومحمية</span>
+      <span id="f-slogan">شريكك نحو نمو مستدام ورخاء مستقبلي واعد 🌿</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL POPUP -->
+<div class="custom-modal" id="pageModal">
+  <div class="modal-content">
+    <h3 id="modalTitle">جاري توجيهك...</h3>
+    <p id="modalBody">سيتم نقلك الآن إلى تفاصيل الصفحة الفرعية المخصصة لمشروعك.</p>
+    <button class="btn-g" onclick="closeModal()">إغلاق التنبيه</button>
+  </div>
+</div>
+
+<script>
+let currentLang = 'ar';
+
+/* ── FIX #5: دالة تبديل اللغة بدون location.reload() ── */
+const arTexts = {
+  m1:'عن الشركة', m2:'ركائزنا الاستراتيجية', m3:'اتصل بنا',
+  mm1:'عن الشركة', mm2:'ركائزنا الاستراتيجية', mm3:'اتصل بنا',
+  navCta:'اطلب استشارة', mmCta:'اطلب استشارة',
+  'h-pill':'شريكك الموثوق نحو نمو مستدام ورخاء مستقبلك وعائلتك',
+  'h-title':'نزرع الاستدامة.. ونقود <br><span class="g">الاستثمار الزراعي والغذائي</span>',
+  'h-desc':'مجموعة متكاملة تقود الابتكار عبر 6 ركائز أساسية تبدأ من التخطيط المالي وتوفير النفقات، مروراً بالإنتاج والابتكار، وحتى غزو الأسواق الدولية وتنمية رؤوس الأموال.',
+  'h-btn1':'ابدأ استثمارك الآن', 'h-btn2':'استكشف الركائز الستة',
+  st1:'الزراعة الحيوية', st2:'التصنيع الغذائي', st3:'الاستزراع السمكي',
+  st4:'التجارة الدولية', st5:'توفير النفقات', st6:'رؤوس الأموال',
+  stt1:'قطاعات رئيسية ملخصة', stt2:'حلول قائمة على الميزة التنافسية',
+  stt3:'كفاءة توفير النفقات والمياه', stt4:'وصول مباشر للتسويق الدولي', stt5:'أمان استثماري كامل وعلمي',
+  ab1:'من نحن · Our Mission', ab2:'تكامل يحمي الأصول ويضاعف الأرباح',
+  ab3:'مستوحى من "حابي" رمز الخصوبة والنماء، نجمع في شركتنا بين العلم الحديث والخبرة الاستثمارية المتكاملة لمساعدة المستثمرين والمزارعين على إدارة أصولهم بذكاء، متفادين عشوائية الأسواق والتقلبات المناخية عبر خدمات تركز بالدرجة الأولى على حمايتك وتحقيق أعلى العوائد.',
+  ab4:'استعرض ميزاتنا التنافسية',
+  sh1:'منظومة الأعمال الشاملة · What We Offer', sh2:'ركائز خدماتنا والميزات التنافسية',
+  sh3:'كل ما تحتاجه أعمالكم ملخصاً في 6 ركائز استراتيجية مصممة لضمان ريادتكم',
+  ch1:'تواصل مباشر مع مستشارينا · Connect With Us', ch2:'بادر بالتخطيط لمشروعك الاستثماري الآن',
+  ch3:'دعنا نساعدك في اختيار الركيزة الأنسب لحجم استثمارك وتوجيهك للمسار الصحيح',
+  l1:'الاسم الكامل *', l2:'رقم الهاتف والواتس آب *', l3:'رأس المال التقريبي المخصص للاستثمار (اختياري)',
+  l4:'المساحة المتاحة للمشروع إن وجدت (اختياري)', l5:'القطاع الرئيسي المستهدف لطلبك والاستفسار *',
+  l6:'رسالتك، استفسارك أو رؤيتك الخاصة',
+  'opt-c1':'اختر النطاق المالي', 'opt-c2':'أقل من 500 ألف جنيه',
+  'opt-c3':'من 500 ألف إلى 2 مليون جنيه', 'opt-c4':'من 2 مليون إلى 5 مليون جنيه',
+  'opt-c5':'أكثر من 5 مليون جنيه / استثمار مؤسسي',
+  opts1:'اختر الركيزة المستهدفة', opts2:'الزراعة الحيوية والتكيف المناخي',
+  opts3:'الصناعات الغذائية والتصنيع', opts4:'التجارة الدولية والتسويق',
+  opts5:'الاستزراع السمكي وطحالب الإسبيرولينا', opts6:'توفير النفقات والطاقة البديلة',
+  opts7:'إدارة رؤوس الأموال ودراسات الجدوى', opts8:'💡 قطاع آخر / استشارة عامة ومخصصة',
+  fbtn:'إرسال الطلب الاستثماري المباشر ←',
+  'f-subtext':'حابي للتكنولوجيا الحيوية الزراعية والصناعات الغذائية',
+  'f-desc':'منظومة أعمال عالمية تركز على هندسة الاستثمار الزراعي والغذائي وحماية الأصول عبر تعظيم الميزات التنافسية لكل مشروع.',
+  ft1:'الركائز والإنتاج', ft2:'الحلول والضمانات', ft3:'عن المؤسسة', ft4:'الدعم والقانونية',
+  'f-copy':'© 2026 Hapi Agri-Biotech & Food Industries · جميع الحقوق وروابط كافة الصفحات الفرعية نشطة ومحمية',
+  'f-slogan':'شريكك نحو نمو مستدام ورخاء مستقبلي واعد 🌿',
+  mmLang:'EN — تغيير اللغة'
+};
+
+const enTexts = {
+  m1:'About us', m2:'Strategic Pillars', m3:'Contact us',
+  mm1:'About us', mm2:'Strategic Pillars', mm3:'Contact us',
+  navCta:'Request Consultation', mmCta:'Request Consultation',
+  'h-pill':'Your trusted partner for sustainable growth and a prosperous future.',
+  'h-title':'Cultivating Sustainability.. Leading <br><span class="g">Agri-Investment & Food Ecosystems</span>',
+  'h-desc':'An integrated group driving innovation across 6 core pillars, from financial planning and expense reduction to advanced bio-production and scaling global trade markets.',
+  'h-btn1':'Start Your Investment', 'h-btn2':'Explore Core Pillars',
+  st1:'Bio-Agriculture', st2:'Food Processing', st3:'Aquaculture',
+  st4:'Global Trade', st5:'Cost Saving', st6:'Capital & Assets',
+  stt1:'Summarized Sectors', stt2:'Edge-Driven Frameworks',
+  stt3:'Resource Efficiency', stt4:'Direct Global Marketing', stt5:'Scientific Safe Assets',
+  ab1:'ABOUT US · OUR MISSION', ab2:'Ecosystem Integration Protecting Capital & Multiplying Yields',
+  ab3:"Inspired by 'Hapi', the ancient symbol of prosperity, we combine state-of-the-art agricultural biotechnology with deep financial strategy to empower investors. We banish random market uncertainties and climate risks, putting asset protection first.",
+  ab4:'Discover Our Competitive Edge',
+  sh1:'BUSINESS SYSTEM · WHAT WE OFFER', sh2:'Strategic Core Pillars & Value Propositions',
+  sh3:'Everything your agribusiness demands, distilled into six premium pillars engineered to command market leadership.',
+  ch1:'CONNECT WITH EXPERTS · HUB', ch2:'Initiate Your Precision Blueprint Today',
+  ch3:'Allow our technical advisors to direct you to the optimal pillar corresponding to your capital magnitude.',
+  l1:'Full Name *', l2:'Phone / WhatsApp Number *', l3:'Approximate Capital Allocation (Optional)',
+  l4:'Available Land / Project Space (Optional)', l5:'Target Investment Pillar / Interest Sector *',
+  l6:'Your Message, Specific Inquiry or Investment Vision',
+  'opt-c1':'Select capital range', 'opt-c2':'Under 500K EGP',
+  'opt-c3':'500K to 2M EGP', 'opt-c4':'2M to 5M EGP',
+  'opt-c5':'Above 5M EGP / Institutional',
+  opts1:'Choose specific pillar', opts2:'Biotech Agriculture & Climate Adaptation',
+  opts3:'Food Industries & Processing', opts4:'Global Marketing & Trade Channels',
+  opts5:'Aquaculture & Spirulina Systems', opts6:'Cost Saving & Agro-Solar Infrastructure',
+  opts7:'Capital Strategy & Feasibility Mapping', opts8:'💡 Other Sector / Customized Consultation',
+  fbtn:'Submit Direct Consultation Request →',
+  'f-subtext':'Hapi Agri-Biotech & Food Industries Group',
+  'f-desc':'A global corporate framework engineered to maximize crop security and unlock institutional-grade returns through specific values.',
+  ft1:'PILLARS & ECOSYSTEM', ft2:'SOLUTIONS & CAPITAL', ft3:'ORGANIZATION', ft4:'SUPPORT & LEGAL',
+  'f-copy':'© 2026 Hapi Agri-Biotech & Food Industries · All subpage routes and domains are live and protected.',
+  'f-slogan':'Your gateway to resilient, high-yield asset wealth 🌿',
+  mmLang:'AR — Change Language'
+};
+
+/* الـ placeholders */
+const arPlaceholders = { fn:'أدخل اسمك الكريم', fp:'01xxxxxxxxx', fspace:'مثال: 5 فدان، صوبة واحدة، أو لا يوجد', fm:'اكتب هنا تفاصيل طلبك بدقة لمساعدتك فوراً...' };
+const enPlaceholders = { fn:'Enter your full name', fp:'e.g. +201xxxxxxxx', fspace:'e.g. 5 Acres, 1 Greenhouse, or None', fm:'Describe your specific request or available infrastructure here...' };
+
+const cardData = [
+  {
+    icon: '🌾', enTitle: 'Biotech Agriculture', arTitle: 'الزراعة الحيوية والتكيف المناخي',
+    enDesc: 'Advanced hydroponic systems and smart greenhouses to optimize yields and protect crop health from extreme climate shifts.',
+    arDesc: 'أنظمة زراعة مائية متطورة وصوب ذكية لإنتاج محاصيل فائقة الجودة وحمايتها من أضرار الحرارة والتقلبات الجوية المباشرة.',
+    enEdge: '4x Production per sqm with full bio-protection against any weather anomalies.',
+    arEdge: 'تطبيق حلول علمية تضاعف إنتاجية المتر المربع إلى 4 أضعاف مع حماية مطلقة للمحصول من الصدمات المناخية.',
+    url: 'agriculture.html'
+  },
+  {
+    icon: '🏭', enTitle: 'Food Industries', arTitle: 'الصناعات الغذائية والتصنيع',
+    enDesc: 'Processing and packaging crops (drying, cooling, freezing) to upgrade market value and eliminate crop waste entirely.',
+    arDesc: 'تحويل وتجهيز المحاصيل الزراعية (تجفيف، تبريد، تجميد) لرفع قيمتها التسويقية وتجنب تلف الهدر.',
+    enEdge: 'Creating high value-add options protecting you from sudden domestic oversupply price dips.',
+    arEdge: 'خلق "القيمة المضافة" التي تحميك من تقلبات الأسعار المحمومة الناتجة عن زيادة المعروض المفاجئ بالأسواق.',
+    url: 'food-industries.html'
+  },
+  {
+    icon: '🌍', enTitle: 'Global Marketing & Trade', arTitle: 'التجارة الدولية والتسويق',
+    enDesc: 'Opening direct trade routes with international buyers and establishing global farm codification standards.',
+    arDesc: 'فتح قنوات تسويقية مباشرة مع مستوردين وعملاء دوليين وتأهيل وتكويد المزارع للمطابقة العالمية.',
+    enEdge: "We don't just assist production; we secure direct premium international sales contracts.",
+    arEdge: 'نحن لا نساعدك على الإنتاج فقط، بل نضمن تسويق وبيع محصولك في الأسواق العالمية بأعلى عائد ربحي ممكن.',
+    url: 'global-trade.html'
+  },
+  {
+    icon: '🐟', enTitle: 'Advanced Aquaculture', arTitle: 'الاستزراع السمكي والحلول الدائرية',
+    enDesc: 'Building eco-friendly aquaculture infrastructure and producing premium Spirulina algae for export markets.',
+    arDesc: 'إنشاء أحواض ومحطات استزراع سمكي حديثة وإنتاج طحالب الإسبيرولينا الواعدة تصديرياً وطبياً.',
+    enEdge: 'Unlike other companies that waste used fish water, we filter and recycle it directly for crop irrigation and organic fertilizers — launching secondary sustainable projects.',
+    arEdge: 'على عكس الشركات الأخرى التي تتخلص من مياه الأسماك المستعملة وتهدرها، نحن نقوم بتنقيتها وإعادة تدويرها لاستخدامها في ري المحاصيل وإنتاج الأسمدة العضوية وتشغيل مشاريع جانبية مستدامة.',
+    url: 'aquaculture.html'
+  },
+  {
+    icon: '☀️', enTitle: 'Cost Saving Solutions', arTitle: 'توفير النفقات والطاقة البديلة',
+    enDesc: 'Installing customized agro-solar stations and manufacturing organic biotech animal feed locally.',
+    arDesc: 'تركيب محطات طاقة شمسية زراعية مخصصة وتوريد مدخلات إنتاج وأعلاف حيوية وعضوية محلية الصنع.',
+    enEdge: 'Slashing water & electricity utilities up to 90%, eradicating reliance on expensive imports.',
+    arEdge: 'تقليص فواتير الكهرباء والوقود والمياه حتى 90%، والاستغناء تماماً عن الأعلاف المستوردة والمكلفة.',
+    url: 'cost-saving.html'
+  },
+  {
+    icon: '💼', enTitle: 'Capital & Asset Management', arTitle: 'إدارة رؤوس الأموال والاستراتيجية',
+    enDesc: 'Formulating rigorous 3D feasibility studies (Financial, Technical, Marketing) and real estate selection metrics.',
+    arDesc: 'صياغة دراسات الجدوى الثلاثية (مالية، فنية، تسويقية) الدقيقة واختيار الأراضي وتقييم المخاطر الاستباقية.',
+    enEdge: 'Shielding investors completely from random market trials, tailoring clear cashflow roadmaps.',
+    arEdge: 'حماية المستثمر كلياً من العشوائية الرأسمالية ووضع خريطة تدفقات نقدية واضحة تضمن أمان عائلتك المالي.',
+    url: 'capital-management.html'
+  }
+];
+
+function renderCards() {
+  const container = document.getElementById('gridContainer');
+  container.innerHTML = '';
+  cardData.forEach(c => {
+    const title = currentLang === 'ar' ? c.arTitle : c.enTitle;
+    const desc = currentLang === 'ar' ? c.arDesc : c.enDesc;
+    const edgeLbl = currentLang === 'ar' ? 'ميزتنا التنافسية:' : 'Our Competitive Edge:';
+    const edgeTxt = currentLang === 'ar' ? c.arEdge : c.enEdge;
+    const linkTxt = currentLang === 'ar' ? 'عرض تفاصيل الصفحة الفرعية ←' : 'View Subpage Details →';
+    container.innerHTML += `
+      <div class="sc" onclick="goToPage('${c.url}')">
+        <span class="sc-icon">${c.icon}</span>
+        <div class="sc-en">${c.enTitle}</div>
+        <div class="sc-ar">${title}</div>
+        <div class="sc-desc-box">${desc}</div>
+        <div class="sc-edge-box">
+          <span class="sc-edge-lbl">${edgeLbl}</span>
+          <p class="sc-edge-txt">${edgeTxt}</p>
+        </div>
+        <span class="sc-link">${linkTxt}</span>
+      </div>
+    `;
+  });
+}
+
+/* FIX #5: تطبيق النصوص بدون reload */
+function applyTexts(texts, placeholders) {
+  Object.entries(texts).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id === 'h-title') { el.innerHTML = val; }
+    else { el.innerText = val; }
+  });
+  Object.entries(placeholders).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = val;
+  });
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').innerText = currentLang === 'ar' ? 'EN' : 'AR';
+  applyTexts(currentLang === 'en' ? enTexts : arTexts, currentLang === 'en' ? enPlaceholders : arPlaceholders);
+  renderCards();
+}
+
+function scrollSection(id) {
+  const el = document.querySelector(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* FIX #4: دوال الهامبرغر */
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* FIX #5: Modal يفتح ثم ينتقل للصفحة بعد 1.5 ثانية */
+function goToPage(fileName) {
+  const modal = document.getElementById('pageModal');
+  const titleEl = document.getElementById('modalTitle');
+  const bodyEl = document.getElementById('modalBody');
+
+  if (currentLang === 'ar') {
+    titleEl.innerHTML = '<span class="modal-loader"></span> جاري فتح الصفحة الفرعية...';
+    bodyEl.innerHTML = `يتم الآن توجيهك إلى: <br><strong style="color:#C8A94A">${fileName}</strong>`;
+  } else {
+    titleEl.innerHTML = '<span class="modal-loader"></span> Redirecting...';
+    bodyEl.innerHTML = `Taking you to: <br><strong style="color:#C8A94A">${fileName}</strong>`;
+  }
+  modal.style.display = 'flex';
+
+  /* FIX #5: الانتقال الفعلي للصفحة بعد 1.5 ثانية */
+  setTimeout(() => {
+    window.location.href = fileName;
+  }, 1500);
+}
+
+function closeModal() {
+  document.getElementById('pageModal').style.display = 'none';
+}
+
+/* FIX #6: الفورم يبعت على واتساب */
+function submitForm() {
+  const name = document.getElementById('fn').value.trim();
+  const phone = document.getElementById('fp').value.trim();
+  const sector = document.getElementById('fs').value;
+  const capital = document.getElementById('fcap').value;
+  const space = document.getElementById('fspace').value.trim();
+  const msg = document.getElementById('fm').value.trim();
+
+  if (!name || !phone || !sector) {
+    alert(currentLang === 'ar'
+      ? 'يرجى ملء الحقول الإلزامية: الاسم، الهاتف، واختيار القطاع المطلوب.'
+      : 'Please fill in all mandatory fields: Name, Phone, and Target Sector.');
+    return;
+  }
+
+  /* تجميع الرسالة وإرسالها على واتساب — غيّر الرقم هنا */
+  const waNumber = '201000000000'; /* ← ضع رقم واتساب الشركة هنا بدون + */
+  const text = currentLang === 'ar'
+    ? `*طلب استشارة جديد - Hapi Agri-Biotech*\n\n👤 الاسم: ${name}\n📞 الهاتف: ${phone}\n🌾 القطاع: ${sector}\n💰 رأس المال: ${capital || 'غير محدد'}\n📐 المساحة: ${space || 'غير محددة'}\n📝 الرسالة: ${msg || 'لا توجد رسالة إضافية'}`
+    : `*New Consultation Request - Hapi Agri-Biotech*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n🌾 Sector: ${sector}\n💰 Capital: ${capital || 'Not specified'}\n📐 Space: ${space || 'Not specified'}\n📝 Message: ${msg || 'No additional message'}`;
+
+  const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+  document.getElementById('fok').style.display = 'block';
+  ['fn','fp','fm','fspace','fcap','fs'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+
+  setTimeout(() => {
+    document.getElementById('fok').style.display = 'none';
+    window.open(waUrl, '_blank');
+  }, 1200);
+}
+
+/* تشغيل الكروت عند فتح الموقع */
+renderCards();
+</script>
+</body>
+</html>
